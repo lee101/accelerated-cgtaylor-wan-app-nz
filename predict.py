@@ -3,7 +3,7 @@ import random
 import tempfile
 
 import torch
-from cog import BasePredictor, Input, Path as CogPath
+from cog import BasePredictor, Input, Path
 from PIL import Image as PILImage
 
 from cgtaylor import setup_cgtaylor, tracker
@@ -134,7 +134,7 @@ class Predictor(BasePredictor):
         self,
         prompt: str = Input(description="Text prompt"),
         negative_prompt: str = Input(default=DEFAULT_NEG),
-        image: CogPath = Input(default=None, description="Input image (i2v only, ignored for t2v)"),
+        image: Path = Input(default=None, description="Input image (i2v only, ignored for t2v)"),
         num_frames: int = Input(default=81, ge=1, le=81),
         resolution: str = Input(
             default="auto" if VARIANT == "i2v" else "480x480",
@@ -147,7 +147,7 @@ class Predictor(BasePredictor):
         fps: int = Input(default=16, ge=8, le=30),
         cgtaylor: bool = Input(default=True, description="CG-Taylor acceleration (~1.3x)"),
         cgtaylor_threshold: float = Input(default=0.04, ge=0.001, le=1.0),
-    ) -> CogPath:
+    ) -> Path:
         seed = seed if seed is not None else random.randint(0, 1_000_000)
         tracker.cgtaylor_enabled_for_current_request = cgtaylor
         if cgtaylor:
@@ -203,4 +203,4 @@ class Predictor(BasePredictor):
                 if tf is not None and hasattr(tf, "_cgtaylor_wrapper"):
                     print(f"cgtaylor {name}: {tf._cgtaylor_wrapper.get_stats()}")
 
-        return CogPath(save_video_pyav(frames, fps=fps))
+        return Path(save_video_pyav(frames, fps=fps))
