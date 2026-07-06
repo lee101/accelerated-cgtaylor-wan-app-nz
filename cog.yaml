@@ -1,0 +1,17 @@
+build:
+  gpu: true
+  cuda: "12.8"
+  python_version: "3.12"
+  python_packages:
+    - torch==2.8.0
+    - diffusers
+    - transformers
+    - accelerate
+    - bitsandbytes
+    - safetensors
+    - huggingface_hub
+    - av
+    - opencv-python-headless
+    - numpy
+    - pydantic
+predict: "predict.py:Predictor"
