@@ -6,8 +6,15 @@ One codebase, two images via `MODEL_VARIANT=t2v|i2v` build arg/env.
 
 ## Deploy
 
-[![Deploy T2V on app.nz](https://app.nz/deploy-badge.svg)](https://app.nz/deploy?image=ghcr.io/lee101/accelerated-cgtaylor-wan-app-nz:t2v&name=wan22-t2v)
-[![Deploy I2V on app.nz](https://app.nz/deploy-badge.svg)](https://app.nz/deploy?image=ghcr.io/lee101/accelerated-cgtaylor-wan-app-nz:i2v&name=wan22-i2v)
+One click on [app.nz/cogs](https://app.nz/cogs) — scale-to-zero, pay only for compute, callable as an API:
+
+[![Deploy T2V on app.nz](https://app.nz/deploy-badge.svg)](https://app.nz/deploy?template=wan22-t2v)
+[![Deploy I2V on app.nz](https://app.nz/deploy-badge.svg)](https://app.nz/deploy?template=wan22-i2v)
+
+Text-to-video and image-to-video on an H100 80GB (sm90, covered by the torch cu128 build):
+
+[![T2V on H100](https://app.nz/deploy-badge.svg)](https://app.nz/deploy?template=wan22-t2v&hardware=gpu-h100)
+[![I2V on H100](https://app.nz/deploy-badge.svg)](https://app.nz/deploy?template=wan22-i2v&hardware=gpu-h100)
 
 ## Local
 
