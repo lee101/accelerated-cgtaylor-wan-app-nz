@@ -94,6 +94,7 @@ def ensure_weights(repo: str, base: str = None, workers=12) -> Path:
     if _download_from_mirror(base, repo, dest, workers):
         marker.unlink()
         return dest
+    os.environ.setdefault("HF_HUB_ENABLE_HF_TRANSFER", "1")
     from huggingface_hub import snapshot_download
     snapshot_download(repo_id=repo, local_dir=str(dest), max_workers=8)
     marker.unlink()
